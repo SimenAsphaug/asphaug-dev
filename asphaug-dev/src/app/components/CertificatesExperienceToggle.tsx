@@ -25,6 +25,8 @@ export default function CertificatesExperienceToggle({
     "certificates"
   );
   const [showTags, setShowTags] = useState(false);
+  const featured = certificates.filter((cert) => cert.featured);
+  const others = certificates.filter((cert) => !cert.featured);
 
   return (
     <div className="space-y-4">
@@ -61,28 +63,49 @@ export default function CertificatesExperienceToggle({
       {/* Content */}
       <div className="min-h-[400px]">
         {activeTab === "certificates" ? (
-          <div className="space-y-3">
-            {certificates.map((cert, idx) => (
-              <a
-                key={idx}
-                href={cert.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 transition-transform duration-300 ease-out hover:translate-x-1"
-              >
-                <Image
-                  src={cert.src}
-                  alt={cert.alt}
-                  width={57}
-                  height={57}
-                  className="rounded-md flex-shrink-0"
-                  unoptimized
-                />
-                <span className="text-sm text-slate-300 hover:text-sky-400 transition-colors">
-                  {cert.alt}
-                </span>
-              </a>
-            ))}
+          <div className="space-y-6">
+            <div className="space-y-3">
+              {featured.map((cert) => (
+                <a
+                  key={cert.href}
+                  href={cert.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-4 rounded-xl border border-[#1f2937] bg-[#161b22] p-3 text-slate-200 transition-colors hover:border-sky-500 hover:text-sky-400"
+                >
+                  <Image
+                    src={cert.src}
+                    alt=""
+                    width={72}
+                    height={72}
+                    className="h-[72px] w-[72px] flex-shrink-0 object-contain"
+                    unoptimized
+                  />
+                  <span className="text-sm font-medium">{cert.alt}</span>
+                </a>
+              ))}
+            </div>
+            <div className="grid grid-cols-3 gap-4">
+              {others.map((cert) => (
+                <a
+                  key={cert.href}
+                  href={cert.href}
+                  title={cert.alt}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex justify-center transition-transform duration-300 ease-out hover:scale-110"
+                >
+                  <Image
+                    src={cert.src}
+                    alt={cert.alt}
+                    width={88}
+                    height={88}
+                    className="h-[88px] w-[88px] object-contain"
+                    unoptimized
+                  />
+                </a>
+              ))}
+            </div>
           </div>
         ) : (
           <div className="space-y-8">

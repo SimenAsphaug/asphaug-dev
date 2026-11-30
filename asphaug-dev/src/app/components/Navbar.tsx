@@ -9,7 +9,7 @@ export default function Navbar() {
   const currentPathname = usePathname();
 
   useEffect(() => {
-    setPathname(currentPathname);
+    setPathname(currentPathname.replace(/\/+$/, '') || '/');
   }, [currentPathname]);
 
   // Helper classes for active/inactive links.

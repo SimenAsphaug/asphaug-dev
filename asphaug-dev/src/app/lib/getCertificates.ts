@@ -16,13 +16,19 @@ export interface Certificate {
   src: string;
   alt: string;
   href: string;
+  featured: boolean;
 }
 
 interface CredlyBadge {
   id: string;
   state: string;
   expires_at_date: string | null;
-  badge_template: { id: string; name: string; image_url: string };
+  badge_template: {
+    id: string;
+    name: string;
+    image_url: string;
+    level: string | null;
+  };
 }
 
 interface CredlyResponse {
@@ -64,10 +70,11 @@ async function fetchCertificates(): Promise<Certificate[]> {
       // 2x the rendered size, for high-density screens.
       src: badge.badge_template.image_url.replace(
         "images.credly.com/images/",
-        "images.credly.com/size/110x110/images/"
+        "images.credly.com/size/220x220/images/"
       ),
       alt: badge.badge_template.name,
       href: `https://www.credly.com/badges/${badge.id}`,
+      featured: badge.badge_template.level === "Advanced",
     }));
 
   if (certificates.length === 0) {

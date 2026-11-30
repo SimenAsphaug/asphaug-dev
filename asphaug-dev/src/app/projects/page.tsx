@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import projects from './projects.json'
 
 export default function ProjectsPage() {
@@ -11,9 +12,19 @@ export default function ProjectsPage() {
               key={index}
               className="bg-[#161b22] p-6 rounded-xl shadow-sm border border-[#1f2937] transform transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-1 hover:shadow-lg hover:bg-[#1a1f27]"
             >
-              <h2 className="text-xl font-semibold text-white mb-2">
-                {project.title}
-              </h2>
+              <div className="flex items-center gap-3 mb-3">
+                <Image
+                  src={project.logo}
+                  alt=""
+                  width={48}
+                  height={48}
+                  className="h-12 w-12 rounded-lg object-contain"
+                  unoptimized
+                />
+                <h2 className="text-xl font-semibold text-white">
+                  {project.title}
+                </h2>
+              </div>
               <p className="text-slate-400 text-sm mb-4">{project.description}</p>
               <div className="flex flex-wrap gap-2 mb-4">
                 {project.tech.map((tech, i) => (

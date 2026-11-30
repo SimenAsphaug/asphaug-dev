@@ -8,7 +8,7 @@ export default function AboutPage() {
             About Me
           </h1>
           <p className="text-lg text-slate-400">
-            I&apos;m a Senior Cloud Engineer based in Sørumsand, passionate
+            I&apos;m a Senior Cloud Architect based in Sørumsand, passionate
             about secure systems, cloud architecture, and building tech that
             just works.
           </p>

@@ -1,18 +1,21 @@
 [
     {
       "title": "Kollektivet",
+      "logo": "/projects/kollektivet.png",
       "description": "A modern app for shared living — track chores and stay organized with family or roommates.",
       "tech": ["React", "Swift", "AWS", "Cognito", "DynamoDB", "Step Functions"],
       "link": "https://kollektivet.app"
     },
     {
       "title": "FutureRP",
+      "logo": "/projects/futurerp.png",
       "description": "A Norwegian FiveM roleplay server, with a custom web portal and Discord bot.",
       "tech": ["FiveM", "Lua", "Kubernetes", "Docker", "React", "TypeScript", "Hono", "PostgreSQL", "MySQL", "MongoDB", "Discord.js"],
       "link": "https://futurerp.no"
     },
     {
       "title": "Lumen",
+      "logo": "/projects/lumen.svg",
       "description": "An idle RPG for your browser — keep the last lighthouse burning, train 25 skills, and keep progressing while you're away.",
       "tech": ["React", "TypeScript", "AWS", "Lambda", "Cognito", "DynamoDB", "Terraform"],
       "link": "https://lumenidle.com"

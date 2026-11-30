@@ -4,8 +4,8 @@
 const nextConfig = {
   output: 'export',
  
-  // Optional: Change links `/me` -> `/me/` and emit `/me.html` -> `/me/index.html`
-  // trailingSlash: true,
+  // Emit `/me/index.html` so S3 website hosting can serve `/me` directly
+  trailingSlash: true,
  
   // Optional: Prevent automatic `/me` -> `/me/`, instead preserve `href`
   // skipTrailingSlashRedirect: true,
