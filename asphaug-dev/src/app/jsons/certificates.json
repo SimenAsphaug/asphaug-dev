@@ -1,47 +1,57 @@
 [
   {
-    "src": "/aws-certified-solutions-architect-professional.png",
-    "alt": "AWS Certified Solutions Architect Professional",
+    "src": "https://images.credly.com/size/110x110/images/53acdae5-d69f-4dda-b650-d02ed7a50dd7/image.png",
+    "alt": "AWS Certified Security – Specialty",
+    "href": "https://www.credly.com/badges/d7fe9646-ba24-4a9a-a622-d1f7b394f7a7"
+  },
+  {
+    "src": "https://images.credly.com/size/110x110/images/2d84e428-9078-49b6-a804-13c15383d0de/image.png",
+    "alt": "AWS Certified Solutions Architect – Professional",
     "href": "https://www.credly.com/badges/35f72307-0358-418f-ab74-53382297db4a"
   },
   {
-    "src": "/aws-certified-solutions-architect-associate.png",
-    "alt": "AWS Solutions Architect",
-    "href": "https://www.credly.com/badges/b8552883-d806-43ca-b466-fd22243a609d"
+    "src": "https://images.credly.com/size/110x110/images/0e284c3f-5164-4b21-8660-0d84737941bc/image.png",
+    "alt": "AWS Certified Solutions Architect – Associate",
+    "href": "https://www.credly.com/badges/79117f8c-3cf6-44d3-9ac4-f56a7e3fffdc"
   },
   {
-    "src": "/aws-certified-cloudops-engineer-associate.png",
-    "alt": "Aws Certified CloudOps Engineer",
+    "src": "https://images.credly.com/size/110x110/images/88a6405e-0f26-442a-95ed-f9b9db4c857e/blob",
+    "alt": "AWS Certified CloudOps Engineer – Associate",
     "href": "https://www.credly.com/badges/4fdf2e13-9440-4063-b259-39af86d24008"
   },
   {
-    "src": "/aws-certified-developer-associate.png",
-    "alt": "AWS Certified Developer Associate",
-    "href": "https://www.credly.com/badges/797d9d2b-9efd-4701-8b34-ddcad94373b1"
-  },
-  {
-    "src": "/aws-certified-sysops-administrator-associate.png",
-    "alt": "AWS Certified SysOps Administrator",
+    "src": "https://images.credly.com/size/110x110/images/f0d3fbb9-bfa7-4017-9989-7bde8eaf42b1/image.png",
+    "alt": "AWS Certified SysOps Administrator – Associate",
     "href": "https://www.credly.com/badges/51ddfecb-f201-4af7-96ab-b23604c0bd76"
   },
   {
-    "src": "/aws-certified-cloud-practitioner.png",
-    "alt": "AWS Cloud Practitioner",
-    "href": "https://www.credly.com/badges/aad56b10-6a78-46c3-96c1-24c326aa8856"
-  },
-  {
-    "src": "/hashicorp-certified-terraform-associate-003.png",
-    "alt": "Terraform Associate",
-    "href": "https://www.credly.com/badges/b2bef5a6-76e7-4b10-adc3-bace2a7ad903"
-  },
-  {
-    "src": "/cnpa-certified-cloud-native-platform-engineering-associate.png",
+    "src": "https://images.credly.com/size/110x110/images/bf3fc97e-a12c-4567-86ea-01639b9b15fb/blob",
     "alt": "CNPA: Certified Cloud Native Platform Engineering Associate",
     "href": "https://www.credly.com/badges/5998d52e-131b-48a3-b728-b6327454d4d1"
   },
   {
-    "src": "/well-architected-proficient.png",
+    "src": "https://images.credly.com/size/110x110/images/0dc62494-dc94-469a-83af-e35309f27356/blob",
+    "alt": "HashiCorp Certified: Terraform Associate (003)",
+    "href": "https://www.credly.com/badges/844a92e0-6ffd-42e1-9cec-4d26f99e5916"
+  },
+  {
+    "src": "https://images.credly.com/size/110x110/images/b870667f-00a3-48d7-b988-9c02b441b883/image.png",
     "alt": "Well-Architected Proficient",
     "href": "https://www.credly.com/badges/b4c36a5a-d280-40bd-90e5-482f4594fde7"
+  },
+  {
+    "src": "https://images.credly.com/size/110x110/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png",
+    "alt": "AWS Certified Cloud Practitioner",
+    "href": "https://www.credly.com/badges/a0afb1d3-6392-436d-8b22-295b5189495f"
+  },
+  {
+    "src": "https://images.credly.com/size/110x110/images/b9feab85-1a43-4f6c-99a5-631b88d5461b/image.png",
+    "alt": "AWS Certified Developer – Associate",
+    "href": "https://www.credly.com/badges/797d9d2b-9efd-4701-8b34-ddcad94373b1"
+  },
+  {
+    "src": "https://images.credly.com/size/110x110/images/1e9b7606-d621-4dc6-b85c-752e9cdc3a28/blob",
+    "alt": "AWS Partner: Forward Deployed Engineer (FDE) - Validated",
+    "href": "https://www.credly.com/badges/9bef46e4-6dda-4789-bea0-6bacbd21cc61"
   }
 ]

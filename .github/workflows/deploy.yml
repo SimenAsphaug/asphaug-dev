@@ -3,6 +3,9 @@ name: Deploy
 on:
   push:
     branches: [main]
+  schedule:
+    # Daily rebuild to pick up new Credly certificates
+    - cron: '17 5 * * *'
   workflow_dispatch:
 
 permissions:
@@ -34,6 +37,8 @@ jobs:
       - name: Build
         run: npm run build
         working-directory: asphaug-dev
+        env:
+          CREDLY_STRICT: ${{ github.event_name == 'schedule' }}
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4

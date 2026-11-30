@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
 import jobs from "./experience/jobs.json";
 import socialLinks from "./jsons/links.json";
-import certificates from "./jsons/certificates.json";
+import { getCertificates } from "./lib/getCertificates";
 import CertificatesExperienceToggle from "./components/CertificatesExperienceToggle";
 
 // Create a mapping from the string value (stored in JSON) to the actual icon component.
@@ -16,6 +16,7 @@ const iconMap: { [key: string]: React.ReactElement } = {
 
 export default async function HomePage() {
   const posts = getLatestPosts(5);
+  const certificates = await getCertificates();
 
   return (
     <main className="bg-[#0e1117] text-[#d1d5db] px-6 py-20 font-sans">

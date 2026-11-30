@@ -2,12 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-
-interface Certificate {
-  src: string;
-  alt: string;
-  href: string;
-}
+import type { Certificate } from "../lib/getCertificates";
 
 interface Job {
   title: string;
