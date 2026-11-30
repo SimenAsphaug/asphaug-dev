@@ -9,8 +9,34 @@
     {
       "title": "FutureRP",
       "logo": "/projects/futurerp.png",
-      "description": "A Norwegian FiveM roleplay server, with a custom web portal and Discord bot.",
-      "tech": ["FiveM", "Lua", "Kubernetes", "Docker", "React", "TypeScript", "Hono", "PostgreSQL", "MySQL", "MongoDB", "Discord.js"],
+      "description": "A Norwegian roleplay server on FiveM, built around custom scripts that turn GTA V into a persistent online city. Behind it sits a full platform: a staff portal, backend API, Discord bots and the infrastructure that runs it all.",
+      "highlights": [
+        {
+          "title": "Custom game scripts",
+          "text": "Custom Lua scripts on top of QBCore shape a complete RP world, from jobs, businesses and economy to the systems players use every day."
+        },
+        {
+          "title": "Staff portal",
+          "text": "A React app for running the server: cases, tickets, bans, refunds, reports, documentation, statistics and a live map of the city."
+        },
+        {
+          "title": "Backend and game integration",
+          "text": "A TypeScript API that links the portal to the game server, with live player data, item sync and refunds that players claim in-game."
+        },
+        {
+          "title": "Discord bots",
+          "text": "Tickets, whitelist applications, notifications, player lookups and staff tools, handled directly in Discord and synced with the portal."
+        },
+        {
+          "title": "Data and infrastructure",
+          "text": "PostgreSQL for the portal, MariaDB for the game and Cloudflare R2 for files, with automated deployments to Kubernetes."
+        },
+        {
+          "title": "Developer tooling",
+          "text": "A shared monorepo with its own CLI and VS Code extension, plus profiling, crash logs and deployment tracking."
+        }
+      ],
+      "tech": ["FiveM", "Lua", "QBCore", "Kubernetes", "Docker", "React", "TypeScript", "Hono", "PostgreSQL", "MariaDB", "Cloudflare R2", "Discord.js"],
       "link": "https://futurerp.no"
     },
     {

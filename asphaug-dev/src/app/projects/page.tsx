@@ -6,11 +6,11 @@ export default function ProjectsPage() {
     <main className="bg-[#0e1117] text-[#d1d5db] px-6 py-30 font-sans">
       <div className="max-w-6xl mx-auto">
         <h1 className="text-4xl font-bold text-white mb-10">Projects</h1>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="space-y-8">
           {projects.map((project, index) => (
             <div
               key={index}
-              className="bg-[#161b22] p-6 rounded-xl shadow-sm border border-[#1f2937] transform transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-1 hover:shadow-lg hover:bg-[#1a1f27]"
+              className="bg-[#161b22] p-6 rounded-xl shadow-sm border border-[#1f2937] transform transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:bg-[#1a1f27]"
             >
               <div className="flex items-center gap-3 mb-3">
                 <Image
@@ -25,7 +25,23 @@ export default function ProjectsPage() {
                   {project.title}
                 </h2>
               </div>
-              <p className="text-slate-400 text-sm mb-4">{project.description}</p>
+              <p className="text-slate-400 text-sm leading-relaxed max-w-3xl mb-4">
+                {project.description}
+              </p>
+              {project.highlights && (
+                <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3 border-t border-[#1f2937] pt-5 mb-6">
+                  {project.highlights.map((highlight) => (
+                    <div key={highlight.title}>
+                      <dt className="text-sm font-semibold text-slate-200 mb-1">
+                        {highlight.title}
+                      </dt>
+                      <dd className="text-sm text-slate-400 leading-relaxed">
+                        {highlight.text}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
               <div className="flex flex-wrap gap-2 mb-4">
                 {project.tech.map((tech, i) => (
                   <span
