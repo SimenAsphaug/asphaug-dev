@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation'
 import { remark } from 'remark'
 import html from 'remark-html'
 import TableOfContents from './TableOfContents'
+import type { Metadata } from 'next'
+import { formatDate } from '../../lib/formatDate'
 
 // Function to extract headings from markdown content
 function extractHeadings(content: string) {
@@ -42,6 +44,12 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const { data } = matter(fs.readFileSync(path.join(postsDirectory, `${slug}.md`), 'utf-8'));
+  return { title: data.title, description: data.summary };
+}
+
 // Note the type below: params is a Promise that resolves to an object with a slug.
 export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; // Now we await before using its properties.
@@ -64,31 +72,30 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     contentHtml = contentHtml.replace(headingRegex, `<h${heading.level} id="${heading.id}">$1</h${heading.level}>`);
   });
 
-  return (
-    <main className="bg-[#0e1117] text-[#d1d5db] w-full px-6 py-30 font-sans">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-10">
-        {/* Main Content */}
-        <div className="lg:col-span-3">
-          <h1 className="text-4xl font-bold text-white mb-2">{data.title}</h1>
-          <p className="text-slate-400 mb-2">{data.date}</p>
-          
-          {/* Optionally display a draft notice */}
-          {(data.draft ||
-            (data.tags && data.tags.some((tag: string) => tag.toLowerCase() === 'draft'))) && (
-            <div className="p-2 mb-4 text-sm text-yellow-800 bg-yellow-100 rounded">
-              This is a draft post.
-            </div>
-          )}
-          
-          <article
-            className="prose prose-invert max-w-none"
-            dangerouslySetInnerHTML={{ __html: contentHtml }}
-          />
-        </div>
+  const isDraft =
+    data.draft ||
+    (data.tags && data.tags.some((tag: string) => tag.toLowerCase() === 'draft'));
 
-        {/* Table of Contents Sidebar */}
-        <TableOfContents headings={headings} />
+  return (
+    <div className="grid gap-x-8 lg:grid-cols-12">
+      <div className="min-w-0 lg:col-span-9">
+        <h1 className="pt-12 font-mono text-[clamp(2rem,5vw,3.5rem)] font-extrabold leading-[1.05] tracking-[-0.04em] text-balance sm:pt-20">
+          {data.title}
+        </h1>
+        <time dateTime={data.date} className="mt-6 block font-mono text-sm text-muted">
+          {formatDate(data.date)}
+        </time>
+        {isDraft && (
+          <p className="mt-6 border-l-4 border-accent pl-4 font-medium">
+            This is a draft post.
+          </p>
+        )}
+        <article
+          className="prose prose-lg prose-site mt-10 max-w-[68ch] border-t border-ink pt-10 [&>:first-child]:mt-0"
+          dangerouslySetInnerHTML={{ __html: contentHtml }}
+        />
       </div>
-    </main>
+      <TableOfContents headings={headings} />
+    </div>
   )
 }

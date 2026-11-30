@@ -2,76 +2,47 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+
+const links = [
+  { href: '/projects', label: 'Projects' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/about', label: 'About' },
+];
 
 export default function Navbar() {
-  const [pathname, setPathname] = useState('');
-  const currentPathname = usePathname();
-
-  useEffect(() => {
-    setPathname(currentPathname.replace(/\/+$/, '') || '/');
-  }, [currentPathname]);
-
-  // Helper classes for active/inactive links.
-  const activeClasses = "font-semibold text-sky-400";
-  const inactiveClasses = "font-medium text-slate-300 hover:text-sky-400";
+  const pathname = usePathname();
 
   return (
-    <header className="absolute top-0 left-0 z-20 flex w-full justify-center mt-4 mb-[60px] bg-transparent">
-      <div className="inline-flex items-center bg-transparent px-4 py-2 rounded-full border border-[#1f2937] space-x-4">
+    <header className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <nav
+        aria-label="Main"
+        className="flex items-center justify-between gap-4 border-b border-ink py-2 font-mono text-sm"
+      >
         <Link
           href="/"
-          className={`relative text-sm px-2 py-1 transition-all duration-300 group ${
-            pathname === "/" ? activeClasses : inactiveClasses
-          }`}
+          className="inline-flex min-h-11 items-center font-bold transition-colors hover:text-accent"
         >
-          Home
-          <span
-            className={`absolute left-0 bottom-0 h-0.5 transition-all duration-300 bg-sky-400 ${
-              pathname === "/" ? "w-full" : "w-0 group-hover:w-full"
-            }`}
-          />
+          Simen Asphaug
         </Link>
-        <Link
-          href="/blog"
-          className={`relative text-sm px-2 py-1 transition-all duration-300 group ${
-            pathname === "/blog" ? activeClasses : inactiveClasses
-          }`}
-        >
-          Blog
-          <span
-            className={`absolute left-0 bottom-0 h-0.5 transition-all duration-300 bg-sky-400 ${
-              pathname === "/blog" ? "w-full" : "w-0 group-hover:w-full"
-            }`}
-          />
-        </Link>
-        <Link
-          href="/projects"
-          className={`relative text-sm px-2 py-1 transition-all duration-300 group ${
-            pathname === "/projects" ? activeClasses : inactiveClasses
-          }`}
-        >
-          Projects
-          <span
-            className={`absolute left-0 bottom-0 h-0.5 transition-all duration-300 bg-sky-400 ${
-              pathname === "/projects" ? "w-full" : "w-0 group-hover:w-full"
-            }`}
-          />
-        </Link>
-        <Link
-          href="/about"
-          className={`relative text-sm px-2 py-1 transition-all duration-300 group ${
-            pathname === "/about" ? activeClasses : inactiveClasses
-          }`}
-        >
-          About
-          <span
-            className={`absolute left-0 bottom-0 h-0.5 transition-all duration-300 bg-sky-400 ${
-              pathname === "/about" ? "w-full" : "w-0 group-hover:w-full"
-            }`}
-          />
-        </Link>
-      </div>
+        <ul className="flex gap-4 sm:gap-8">
+          {links.map(({ href, label }) => {
+            const active = pathname === href || pathname.startsWith(`${href}/`);
+            return (
+              <li key={href}>
+                <Link
+                  href={href}
+                  aria-current={active ? 'page' : undefined}
+                  className={`inline-flex min-h-11 items-center underline-offset-8 transition-colors hover:text-accent ${
+                    active ? 'text-accent underline decoration-2' : ''
+                  }`}
+                >
+                  {label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
     </header>
   );
 }

@@ -63,16 +63,6 @@ export default function TableOfContents({ headings }: TableOfContentsProps) {
 
   const currentParentId = getCurrentParentId();
 
-  const handleClick = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }
-  };
-
   if (headings.length === 0) {
     return null;
   }
@@ -92,43 +82,30 @@ export default function TableOfContents({ headings }: TableOfContentsProps) {
   };
 
   return (
-    <aside className="lg:col-span-1">
-      <div className="sticky top-8">
-        <h3 className="text-lg font-semibold text-white mb-4">Contents</h3>
-        <nav className="space-y-1">
+    <aside className="hidden pt-20 lg:col-span-3 lg:block">
+      <nav aria-labelledby="contents" className="sticky top-8">
+        <h2 id="contents" className="font-mono text-sm font-bold">Contents</h2>
+        <ul className="mt-4 border-l border-rule">
           {headings.map((heading, index) => {
-            const isVisible = shouldShowSubsection(heading, index);
-            
-            if (!isVisible) return null;
-            
+            if (!shouldShowSubsection(heading, index)) return null;
+            const active = activeId === heading.id;
+
             return (
-              <button
-                key={index}
-                onClick={() => handleClick(heading.id)}
-                className={`block text-sm text-left w-full transition-all duration-300 ease-in-out ${
-                  activeId === heading.id
-                    ? 'text-sky-400 font-medium transform translate-x-2'
-                    : 'text-slate-400 hover:text-sky-400'
-                } ${
-                  heading.level === 2 ? 'pl-0' : 
-                  heading.level === 3 ? 'pl-4' : 'pl-6'
-                }`}
-                style={{
-                  opacity: isVisible ? 1 : 0,
-                  transform: isVisible ? 'translateY(0)' : 'translateY(-10px)'
-                }}
-              >
-                <span className={`inline-block w-2 h-2 rounded-full mr-2 transition-all duration-200 ${
-                  activeId === heading.id 
-                    ? 'bg-sky-400' 
-                    : 'bg-slate-600'
-                }`} />
-                {heading.text}
-              </button>
+              <li key={index}>
+                <a
+                  href={`#${heading.id}`}
+                  aria-current={active ? 'location' : undefined}
+                  className={`-ml-px block border-l-2 py-1.5 text-sm transition-colors hover:text-accent ${
+                    heading.level > 2 ? 'pl-8' : 'pl-4'
+                  } ${active ? 'border-accent text-accent' : 'border-transparent text-muted'}`}
+                >
+                  {heading.text}
+                </a>
+              </li>
             );
           })}
-        </nav>
-      </div>
+        </ul>
+      </nav>
     </aside>
   );
 }

@@ -1,22 +1,27 @@
-import { getLatestPosts, BlogPostMeta } from "../lib/getPosts";
-import PostsList from "./PostsList"; // Client component
+import type { Metadata } from 'next'
+import PageTitle from '../components/PageTitle'
+import { getLatestPosts } from '../lib/getPosts'
+import PostsList from './PostsList'
 
-export default async function BlogPage() {
-  // Retrieve all non-draft posts (using a high limit to ensure all posts are fetched)
-  const posts: BlogPostMeta[] = getLatestPosts(1000);
+export const metadata: Metadata = {
+  title: 'Blog',
+  description: "Thoughts, experiments, and things I've learned.",
+}
+
+export default function BlogPage() {
+  const posts = getLatestPosts(1000)
 
   return (
-    <main className="bg-[#0e1117] text-[#d1d5db] px-6 py-30 font-sans">
-      <section className="max-w-3xl mx-auto">
-        <h1 className="text-4xl font-bold text-white mb-2">Blog</h1>
-        <p className="text-slate-400 mb-12">
-          Thoughts, experiments, and things I&apos;ve learned, written for the
-          curious, the builders, and ehhh... future me.
-        </p>
-
-        {/* Render the posts list via the client component */}
+    <>
+      <PageTitle>Blog</PageTitle>
+      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+        Thoughts, experiments, and things I&apos;ve learned, written for the
+        curious, the builders, and ehhh... future me.
+      </p>
+      <div className="mt-16 border-t border-ink pt-8">
+        <h2 className="sr-only">Posts</h2>
         <PostsList posts={posts} />
-      </section>
-    </main>
-  );
+      </div>
+    </>
+  )
 }
